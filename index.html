@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>أذكاري 🌙</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Tahoma", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #244d43 0%, transparent 40%),
+                linear-gradient(145deg, #071c18, #0b3028, #05120f);
+            color: white;
+            display: flex;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        /* العنوان */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .moon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #b9d8ce;
+            font-size: 14px;
+        }
+
+        /* البطاقات */
+        .card {
+            position: relative;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .title {
+            padding: 21px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .lock {
+            font-size: 20px;
+        }
+
+        .arrow {
+            transition: 0.3s;
+            font-size: 18px;
+            color: #a9d8ca;
+        }
+
+        .card.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* النص المخفي */
+        .content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .content-inner {
+            padding: 0 20px 22px;
+            color: #f2f8f6;
+            font-size: 19px;
+            line-height: 2;
+            text-align: center;
+        }
+
+        .card.active .content {
+            max-height: 300px;
+        }
+
+        /* زر المشاركة */
+        .share {
+            width: 100%;
+            border: none;
+            padding: 17px;
+            margin-top: 10px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #d4af37, #f1d77a);
+            color: #142019;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(212,175,55,0.25);
+            transition: 0.3s;
+        }
+
+        .share:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(212,175,55,0.35);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #8eaaa2;
+            font-size: 12px;
+        }
+
+        /* رسالة المشاركة */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #ffffff;
+            color: #12352d;
+            padding: 13px 20px;
+            border-radius: 30px;
+            opacity: 0;
+            transition: 0.4s;
+            font-size: 14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="moon">🌙</div>
+        <h1>أذكاري</h1>
+        <p class="subtitle">اضغط على كل بطاقة لاكتشاف الذكر</p>
+    </div>
+
+    <!-- الذكر الأول -->
+    <div class="card" onclick="toggleCard(this)">
+        <div class="title">
+            <span>🔒 الذكر الأول</span>
+            <span class="arrow">⌄</span>
+        </div>
+
+        <div class="content">
+            <div class="content-inner">
+                صلِّ على النبي ﷺ
+            </div>
+        </div>
+    </div>
+
+    <!-- الذكر الثاني -->
+    <div class="card" onclick="toggleCard(this)">
+        <div class="title">
+            <span>🔒 الذكر الثاني</span>
+            <span class="arrow">⌄</span>
+        </div>
+
+        <div class="content">
+            <div class="content-inner">
+                سبحان الله وبحمده، سبحان الله العظيم
+            </div>
+        </div>
+    </div>
+
+    <!-- الذكر الثالث -->
+    <div class="card" onclick="toggleCard(this)">
+        <div class="title">
+            <span>🔒 الذكر الثالث</span>
+            <span class="arrow">⌄</span>
+        </div>
+
+        <div class="content">
+            <div class="content-inner">
+                لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير
+            </div>
+        </div>
+    </div>
+
+    <!-- الذكر الرابع -->
+    <div class="card" onclick="toggleCard(this)">
+        <div class="title">
+            <span>🔒 الذكر الرابع</span>
+            <span class="arrow">⌄</span>
+        </div>
+
+        <div class="content">
+            <div class="content-inner">
+                سبحان الله والحمد لله والله أكبر
+            </div>
+        </div>
+    </div>
+
+    <!-- الذكر الخامس -->
+    <div class="card" onclick="toggleCard(this)">
+        <div class="title">
+            <span>🔒 الذكر الخامس</span>
+            <span class="arrow">⌄</span>
+        </div>
+
+        <div class="content">
+            <div class="content-inner">
+                لا حول ولا قوة إلا بالله العلي العظيم
+            </div>
+        </div>
+    </div>
+
+    <!-- زر المشاركة -->
+    <button class="share" onclick="sharePage(event)">
+        📤 مشاركة الأذكار
+    </button>
+
+    <div class="footer">
+        🤍 اذكر الله وشارك الخير
+    </div>
+
+</div>
+
+<div class="toast" id="toast">
+    تم نسخ رابط الصفحة 📋
+</div>
+
+<script>
+
+function toggleCard(card) {
+    card.classList.toggle("active");
+}
+
+async function sharePage(event) {
+
+    event.stopPropagation();
+
+    const shareData = {
+        title: "أذكاري 🌙",
+        text: "أذكار جميلة، شاركها مع من تحب 🤍",
+        url: window.location.href
+    };
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share(shareData);
+        } catch (error) {
+            console.log("تم إلغاء المشاركة");
+        }
+
+    } else {
+
+        try {
+
+            await navigator.clipboard.writeText(window.location.href);
+
+            const toast = document.getElementById("toast");
+
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+
+        } catch (error) {
+
+            alert("انسخ رابط الصفحة وشاركه مع أصدقائك 🤍");
+
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
